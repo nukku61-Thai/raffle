@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>สุ่มรางวัล</title>
+</head>
+<body>
+<h2>กดปุ่มเพื่อสุ่มรางวัล!</h2>
+<button id="raffleBtn">สุ่มรางวัล</button>
+<p id="result"></p>
+
+<script>
+const formLink = "https://forms.gle/zfWHkzmbJ5vXpAh87"; // ลิงก์ฟอร์มกรอกข้อมูลติดต่อ
+const maxWinners = 20;
+const chance = 0.1; // 10%
+const webAppURL = "https://script.google.com/macros/s/AKfycbyLoMsW68DJpoEDTW7pYDE_KmqfaZq-WWj9RI7fPhwUt-yEQkAc_C0M2sV0Clf5mu9S2Q/exec"; // 
+document.getElementById("raffleBtn").addEventListener("click", function() {
+    let random = Math.random();
+    if (random <= chance) {
+        fetch(`${webAppURL}?action=check`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.currentWinners >= maxWinners) {
+                document.getElementById("result").innerText = "ขอบคุณค่ะ รางวัลหมดแล้ว";
+            } else {
+                fetch(`${webAppURL}?action=addWinner`)
+                .then(()=> {
+                    window.location.href = formLink;
+                });
+            }
+        });
+    } else {
+        document.getElementById("result").innerText = "ขอบคุณค่ะ ครั้งนี้ไม่ได้รางวัล";
+    }
+});
+</script>
+</body>
+</html>
